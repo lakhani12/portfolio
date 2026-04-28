@@ -4,7 +4,7 @@ import AboutMe from '../Components/Home/AboutMe';
 import Skill from '../Components/Home/Skill';
 import Projects from '../Components/Home/projects';
 import Education from '../Components/Home/Education';
-import Contact from '../Components/Home/Contect';
+import Contact from '../Components/Home/Contact';
 
 const Home = () => {
   return (

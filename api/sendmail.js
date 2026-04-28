@@ -1,5 +1,9 @@
-// api/send-email.js
+require('dotenv').config();
 const nodemailer = require("nodemailer");
+
+console.log("Checking environment variables...");
+console.log("EMAIL present:", !!process.env.EMAIL);
+console.log("PASSWORD present:", !!process.env.PASSWORD);
 
 // Create the transporter
 const transporter = nodemailer.createTransport({
@@ -10,25 +14,28 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   // 1. Only allow POST requests
   if (req.method !== 'POST') {
     return res.status(405).json({ success: false, message: "Method Not Allowed" });
   }
 
   try {
-    const { name, email, msg } = req.body;
+    const { name, email, msg } = req.body || {};
 
     // 2. Input Validation
     if (!name || !email || !msg) {
+      console.warn("Validation failed: Missing fields", { name, email, msg: msg ? 'present' : 'missing' });
       return res.status(400).json({
         success: false,
         message: "Please Provide all Fields",
       });
     }
 
+    console.log(`Sending email from ${name} (${email})...`);
+
     // 3. Send Email
-    await transporter.sendMail({
+    const info = await transporter.sendMail({
       to: process.env.EMAIL,
       from: process.env.EMAIL,
       subject: `Portfolio Contact: Message from ${name}`,
@@ -63,17 +70,20 @@ export default async function handler(req, res) {
     </div>`,
     });
 
+    console.log("Email sent successfully:", info.messageId);
+
     return res.status(200).json({
       success: true,
       message: "Your Message Sent",
     });
 
   } catch (error) {
-    console.error(error);
+    console.error("Nodemailer Error Details:", error);
     return res.status(500).json({
       success: false,
       message: "Send Email Api Error",
       error: error.message,
+      code: error.code
     });
   }
 }

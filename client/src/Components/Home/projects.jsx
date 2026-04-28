@@ -3,19 +3,35 @@ import React from 'react';
 const Projects = () => {
   const projects = [
     {
-      title: "Neon Nexus Dashboard",
-      description: "A real-time monitoring tool for cloud infrastructure with immersive data visualizations.",
-      image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2070&auto=format&fit=crop",
-      tech: ["React", "Node", "PostgreSQL"],
-      github: "#",
+      title: "Burger Mania",
+      description: "A dynamic food delivery platform featuring a full customer ordering flow and an integrated admin dashboard for menu and user management.",
+      image: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?q=80&w=2072&auto=format&fit=crop",
+      tech: ["React", "Node.js", "Firebase", "CSS"],
+      github: "https://github.com/lakhani12/burgur-maniea",
       live: "#"
     },
     {
-      title: "Zenith Commerce",
-      description: "A high-performance e-commerce engine optimized for speed and conversion.",
-      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2026&auto=format&fit=crop",
-      tech: ["Next.js", "Tailwind", "Stripe"],
-      github: "#",
+      title: "Car Rental System",
+      description: "A streamlined vehicle management system with a comprehensive dashboard for tracking car listings, availability, and rental transactions.",
+      image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=2070&auto=format&fit=crop",
+      tech: ["HTML", "JavaScript", "CSS"],
+      github: "https://github.com/lakhani12/car-rentel-system",
+      live: "#"
+    },
+    {
+      title: "Modern Shopping App",
+      description: "A sleek, responsive e-commerce experience built with Vite and React, focusing on high-speed performance and user-friendly navigation.",
+      image: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?q=80&w=2070&auto=format&fit=crop",
+      tech: ["React", "Vite", "Tailwind"],
+      github: "https://github.com/lakhani12/Shopping",
+      live: "#"
+    },
+    {
+      title: "MERN Stack Collection",
+      description: "A series of robust backend-heavy applications demonstrating complex authentication, database modeling, and RESTful API design.",
+      image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=2070&auto=format&fit=crop",
+      tech: ["MongoDB", "Express", "React", "Node.js"],
+      github: "https://github.com/lakhani12/Node",
       live: "#"
     }
   ];
